@@ -1,0 +1,9 @@
+[package]
+name = "solitaire-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Zero-dependency no_std Klondike Solitaire engine with deterministic seeded deals"
+
+[dependencies]

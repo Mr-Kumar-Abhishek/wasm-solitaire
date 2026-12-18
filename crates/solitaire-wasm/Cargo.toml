@@ -1,0 +1,13 @@
+[package]
+name = "solitaire-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "WebAssembly C-ABI bindings for solitaire-core"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+solitaire-core = { path = "../solitaire-core" }

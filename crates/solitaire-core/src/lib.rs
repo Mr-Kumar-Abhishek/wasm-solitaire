@@ -211,11 +211,11 @@ impl SolitaireGame {
         };
 
         let mut pos = 0usize;
-        for col in 0..7 {
+        for (col, pile) in g.tableau.iter_mut().enumerate() {
             for row in 0..=col {
                 let mut c = deck[pos];
                 c.face_up = row == col;
-                let _ = g.tableau[col].push(c);
+                let _ = pile.push(c);
                 pos += 1;
             }
         }
@@ -427,9 +427,9 @@ mod tests {
         let g = SolitaireGame::new(12345, 1);
         assert_eq!(g.stock.len(), 24);
         assert_eq!(g.waste.len(), 0);
-        for col in 0..7 {
-            assert_eq!(g.tableau[col].len(), col + 1);
-            assert!(g.tableau[col].top().unwrap().face_up);
+        for (col, pile) in g.tableau.iter().enumerate() {
+            assert_eq!(pile.len(), col + 1);
+            assert!(pile.top().unwrap().face_up);
         }
     }
 

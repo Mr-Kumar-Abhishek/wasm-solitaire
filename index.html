@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d3b26" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>WASM Solitaire — Klondike (Rust + WebAssembly)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">♠</span>
+      <div>
+        <h1>WASM Solitaire</h1>
+        <p class="subtitle">Klondike Solitaire · Rust <code>no_std</code> + WebAssembly</p>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="docs.html?doc=GDD">GDD</a>
+      <a href="docs.html?doc=SDLC">SDLC</a>
+      <a href="docs.html?doc=AGILE-SPRINTS">Agile Sprints</a>
+      <a href="docs.html?doc=COCOMO">COCOMO II</a>
+      <a href="https://github.com/Mr-Kumar-Abhishek/wasm-solitaire" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="table-shell">
+    <section class="hud-bar">
+      <div class="stats">
+        <span>Score: <strong id="scoreVal">0</strong></span>
+        <span>Moves: <strong id="movesVal">0</strong></span>
+        <span>Seed: <code id="seedVal">—</code></span>
+      </div>
+      <div class="controls">
+        <button id="btnDrawMode" class="btn small" type="button">Draw 1</button>
+        <button id="btnNewDeal" class="btn primary small" type="button">New Deal</button>
+        <button id="btnCopySeed" class="btn small" type="button">Share Seed</button>
+      </div>
+    </section>
+
+    <div id="winBanner" class="win-banner hidden">🏆 You won Klondike Solitaire! Click New Deal to play again.</div>
+
+    <section class="top-row">
+      <div class="stock-waste">
+        <div id="stockSlot" class="slot stock" role="button" tabindex="0" aria-label="Draw from Stock"></div>
+        <div id="wasteSlot" class="slot waste" aria-label="Waste pile"></div>
+      </div>
+      <div class="foundations">
+        <div class="slot found" data-found="0">A♠</div>
+        <div class="slot found" data-found="1">A♥</div>
+        <div class="slot found" data-found="2">A♣</div>
+        <div class="slot found" data-found="3">A♦</div>
+      </div>
+    </section>
+
+    <section id="tableauRow" class="tableau-row" aria-label="Tableau columns"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
